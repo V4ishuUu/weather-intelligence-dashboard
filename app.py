@@ -73,13 +73,24 @@ def load_data(selected_cities, years):
     all_data = []
     for city_name in selected_cities:
         location = cities[city_name]
-        ts = ms.daily(location, start.date(), end.date())
-        data = ts.fetch()
-        if not data.empty:
-            data = data.reset_index()
-            data["city"] = city_name
-            all_data.append(data)
-    
+        try:
+            stations = ms.stations.nearby(location, limit=3)
+            target = stations.index[0] if (stations is not None and not stations.empty) else location
+            ts = ms.daily(target, start.date(), end.date())
+            data = ts.fetch() if ts is not None else None
+        except Exception:
+            data = None
+
+        if data is None or data.empty:
+            continue
+
+        data = data.reset_index()
+        # Meteostat v2 uses 'temp' instead of 'tavg' for average temperature
+        if "temp" in data.columns and "tavg" not in data.columns:
+            data["tavg"] = data["temp"]
+        data["city"] = city_name
+        all_data.append(data)
+        
     if not all_data:
         return pd.DataFrame()
     
