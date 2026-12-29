@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
-from meteostat import Point, Daily
+import meteostat as ms
 from datetime import datetime, timedelta
 from sklearn.ensemble import IsolationForest
 import warnings
@@ -73,8 +73,8 @@ def load_data(selected_cities, years):
     all_data = []
     for city_name in selected_cities:
         location = cities[city_name]
-        data = Daily(location, start, end)
-        data = data.fetch()
+        ts = ms.daily(location, start.date(), end.date())
+        data = ts.fetch()
         if not data.empty:
             data = data.reset_index()
             data["city"] = city_name
