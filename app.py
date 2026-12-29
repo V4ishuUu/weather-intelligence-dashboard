@@ -44,11 +44,11 @@ st.sidebar.title("🌤️ Weather Intelligence")
 st.sidebar.markdown("Multi-city weather analysis dashboard")
 
 cities = {
-    "New York": Point(40.7128, -74.0060),
-    "London": Point(51.5074, -0.1278),
-    "Tokyo": Point(35.6762, 139.6503),
-    "Mumbai": Point(19.0760, 72.8777),
-    "Sydney": Point(-33.8688, 151.2093)
+    "New York": ms.Point(40.7128, -74.0060),
+    "London": ms.Point(51.5074, -0.1278),
+    "Tokyo": ms.Point(35.6762, 139.6503),
+    "Mumbai": ms.Point(19.0760, 72.8777),
+    "Sydney": ms.Point(-33.8688, 151.2093),
 }
 
 selected_cities = st.sidebar.multiselect(
