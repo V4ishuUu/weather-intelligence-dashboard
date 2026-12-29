@@ -3,7 +3,7 @@
 An end-to-end data science project that collects, cleans, analyzes, and visualizes multi-variable weather data from public sources.
 
 ## Skills Demonstrated
-- Data Collection from public APIs/datasets (Meteostat)
+- Data Collection from public APIs/datasets (Open-Meteo API)
 - Data Cleaning & Feature Engineering
 - Time-series Analysis
 - Anomaly Detection (Isolation Forest)
