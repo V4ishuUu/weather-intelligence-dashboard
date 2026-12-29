@@ -1,19 +1,36 @@
 # Weather Intelligence Dashboard
 
-An end-to-end data science project that collects, cleans, analyzes, and visualizes multi-variable weather data from public sources.
+An end-to-end data science project that collects, cleans, analyzes, and visualizes multi-variable daily weather data across major global cities.
+
+- **Live App:** https://weather-analytics-platform.streamlit.app/
+- **Repository:** https://github.com/v4ishuuu/weather-intelligence-dashboard
+- **Data Source:** Meteostat (public weather data)
 
 ## Skills Demonstrated
-- Data Collection from public APIs/datasets (Open-Meteo API)
-- Data Cleaning & Feature Engineering
-- Time-series Analysis
-- Anomaly Detection (Isolation Forest)
-- Interactive Visualization (Plotly)
-- Comparative Multi-city Insights
+- Data collection and station-fallback fetching via Meteostat
+- Data cleaning, missing-value imputation, and feature engineering (daily temperature range, year/month features)
+- Time-series analysis across multiple cities
+- Unsupervised anomaly detection (`IsolationForest`)
+- Interactive visualizations (Plotly)
+- Comparative multi-city reporting
 
 ## Dashboard Highlights
-- Temperature trends across 5 major cities
-- Anomaly detection for extreme weather events
-- Monthly temperature heatmap
-- Precipitation distribution comparison
-- Feature correlation analysis
-- Summary metrics table
+- Average temperature trends across 5 cities (New York, London, Tokyo, Mumbai, Sydney) with configurable lookback windows (1–5 years)
+- Isolation Forest anomaly detection for extreme temperature events
+- Precipitation distribution box plots and total rainfall comparison
+- Monthly average temperature heatmap and per-city feature correlation matrix
+- Summary metrics comparison table with KPI cards
+
+## Project Structure
+- `app.py` — Main Streamlit dashboard application
+- `requirements.txt` — Python dependencies for local and cloud runs
+- Original Google Colab exploratory notebook (kept in the repository for reference)
+
+## Run Locally
+Clone the repository directly from GitHub and run the app:
+
+```bash
+git clone [https://github.com/v4ishuuu/weather-intelligence-dashboard.git](https://github.com/v4ishuuu/weather-intelligence-dashboard.git)
+cd weather-intelligence-dashboard
+pip install -r requirements.txt
+streamlit run app.py
