@@ -6,6 +6,17 @@ An end-to-end data science project that collects, cleans, analyzes, and visualiz
 - **Repository:** https://github.com/v4ishuuu/weather-intelligence-dashboard
 - **Data Source:** Meteostat (public weather data)
 
+## Dashboard Previews
+
+| Temperature Trends | Anomaly Detection |
+| :---: | :---: |
+| ![Temperature Trends](preview-1-temperature.jpg) | ![Anomaly Detection](preview-2-anomalies.jpg) |
+| **Precipitation** | **Heatmap & Correlation** |
+| ![Precipitation](preview-3-precipitation.jpg) | ![Heatmap & Correlation](preview-4-heatman-correlation.jpg) |
+
+### City Comparison
+![City Comparison](preview-5-city-comparison.jpg)
+
 ## Skills Demonstrated
 - Data collection and station-fallback fetching via Meteostat
 - Data cleaning, missing-value imputation, and feature engineering (daily temperature range, year/month features)
